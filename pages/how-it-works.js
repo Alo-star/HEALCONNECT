@@ -154,7 +154,7 @@ export default function HowItWorks() {
                 <FaRocket className="text-3xl text-blue-600 dark:text-blue-400" />
               </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold mb-2">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4">
               <Typewriter
                 words={["How It Works"]}
                 loop={1}
@@ -165,10 +165,10 @@ export default function HowItWorks() {
                 delaySpeed={1000}
               />
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 text-lg sm:text-xl max-w-3xl mx-auto">
+            <p className="text-gray-600 dark:text-gray-300 text-lg sm:text-xl max-w-4xl mx-auto">
               Get started with HealConnect in 5 simple steps and take control of your health journey
             </p>
-            <div className="mx-auto w-24 h-1 mt-4 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" />
+            <div className="mx-auto w-24 h-1 mt-8 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" />
           </motion.header>
 
           {/* Steps Section */}
@@ -177,7 +177,7 @@ export default function HowItWorks() {
               How It Works
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative">
               {steps.map((step, index) => (
                 <motion.div
                   key={step.title}
@@ -194,32 +194,23 @@ export default function HowItWorks() {
                   )}
 
                   {/* Step Card */}
-                  <div
-                    className={`flex flex-col items-center text-center p-6 border-2 rounded-2xl shadow-lg w-full h-full max-w-xs transition-all duration-300 ease-in-out 
-          ${step.color === "blue"
-                        ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800"
-                        : step.color === "green"
-                          ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800"
-                          : step.color === "red"
-                            ? "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800"
-                            : step.color === "purple"
-                              ? "bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800"
-                              : "bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800"
-                      }`}
-                  >
+                  <div className={`
+                    ${step.color === 'blue' ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800' : ''}
+                    ${step.color === 'green' ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : ''}
+                    ${step.color === 'red' ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800' : ''}
+                    ${step.color === 'purple' ? 'bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800' : ''}
+                    ${step.color === 'indigo' ? 'bg-indigo-100 dark:bg-indigo-900/30 border-indigo-300 dark:border-indigo-700' : ''}
+                    p-6 rounded-xl border-2 shadow-md hover:shadow-xl transition-all duration-300 ease-out relative z-10 text-center flex flex-col justify-between h-full 
+                  `}>
                     {/* Step Number */}
-                    <div
-                      className={`flex items-center justify-center w-14 h-14 rounded-full text-xl font-bold mb-4 shadow-md ${step.color === "blue"
-                        ? "bg-blue-600 dark:bg-blue-400 text-white"
-                        : step.color === "green"
-                          ? "bg-green-600 dark:bg-green-400 text-white"
-                          : step.color === "red"
-                            ? "bg-red-600 dark:bg-red-400 text-white"
-                            : step.color === "purple"
-                              ? "bg-purple-600 dark:bg-purple-400 text-white"
-                              : "bg-indigo-600 dark:bg-indigo-400 text-white"
-                        }`}
-                    >
+                    <div className={`
+                      ${step.color === 'blue' ? 'bg-blue-600 dark:bg-blue-400 text-white' : ''}
+                      ${step.color === 'green' ? 'bg-green-600 dark:bg-green-400 text-white' : ''}
+                      ${step.color === 'red' ? 'bg-red-600 dark:bg-red-400 text-white' : ''}
+                      ${step.color === 'purple' ? 'bg-purple-600 dark:bg-purple-400 text-white' : ''}
+                      ${step.color === 'indigo' ? 'bg-indigo-900 dark:bg-indigo-400 text-white' : ''}
+                      w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4
+                    `}>
                       {step.number}
                     </div>
 
@@ -318,7 +309,7 @@ export default function HowItWorks() {
         "
                 >
                   {/* Animated Gradient Border */}
-                  <span className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-blue-200 via-purple-200 to-indigo-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></span>
+                  <span className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-blue-200 via-purple-800 to-indigo-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></span>
 
                   {/* Card Content */}
                   <div className="relative z-10 flex flex-col items-center">
