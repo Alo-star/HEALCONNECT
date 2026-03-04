@@ -8,7 +8,6 @@ import { UserContext } from "@lib/context";
 import { updateUserState } from "@lib/authUtils";
 import { useTheme } from "@/context/ThemeContext";
 import styles from "./login.module.css";
-import LoadingButton from "@/components/ui/LoadingButton";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -36,46 +35,40 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      // Sign in with Firebase Auth
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const firebaseUser = userCredential.user;
 
-      const data = await response.json();
+      // Fetch user profile from Firestore
+      const userDocRef = doc(db, "users", firebaseUser.uid);
+      const userDocSnap = await getDoc(userDocRef);
 
-      if (!response.ok) {
-        setError(data.message || "Invalid credentials. Please try again.");
-        return;
+      if (userDocSnap.exists()) {
+        const userData = userDocSnap.data();
+        const userRole = userData.role || 'patient';
+
+        // Update React Context
+        updateUserState(setUser, setUserRole, setCurrentUser, userRole, {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          ...userData,
+        });
+
+        // Navigate to the appropriate dashboard
+        router.push(`/${userRole}/dashboard`);
+      } else {
+        // User exists in Auth but not Firestore - edge case
+        setError("User profile not found. Please contact support.");
       }
-
-<<<<<<< HEAD
-      const userData = data.user;
-      const userRole = userData.role || 'patient';
-=======
-      // Success - store token and user data
-      if (data.token) {
-        localStorage.setItem('auth-token', data.token);
-      }
-
-      localStorage.setItem('userType', data.user.role);
-      localStorage.setItem('currentUser', JSON.stringify(data.user));
->>>>>>> 706198a (Reviewed all files + formatted files where needed)
-
-      // Update React Context
-      updateUserState(setUser, setUserRole, setCurrentUser, userRole, {
-        uid: userData.id,
-        email: userData.email,
-        ...userData,
-      });
-
-      // Navigate to the appropriate dashboard
-      router.push(`/${userRole}/dashboard`);
     } catch (err) {
       console.error("Login error:", err);
-      setError("An error occurred during login. Please try again.");
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+        setError("Invalid email or password. Please try again.");
+      } else if (err.code === 'auth/invalid-email') {
+        setError("Please enter a valid email address.");
+      } else {
+        setError("An error occurred during login. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -98,12 +91,13 @@ export default function LoginPage() {
 
   return (
     <div style={{
-      minHeight: "100vh",
+      minHeight: "calc(100vh - 80px)",
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
       background: darkMode ? "#0d1b2a" : "#f8f9fa",
       padding: "20px",
+      marginTop: "0px",
       overflow: "hidden",
       position: "relative",
     }}>
@@ -250,22 +244,27 @@ export default function LoginPage() {
                   }}
                 >
                   {showPassword ? (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                   ) : (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   )}
                 </button>
               </div>
             </div>
 
             {/* Login Button */}
-            <LoadingButton
+            <button
               type="submit"
-              loading={loading}
-              style={{ marginBottom: "12px" }}
+              disabled={loading}
+              style={{
+                width: "100%", padding: "12px",
+                background: loading ? "#718096" : (darkMode ? "#1565c0" : "#1976d2"),
+                color: "white", border: "none", borderRadius: "6px", cursor: loading ? "not-allowed" : "pointer",
+                fontSize: "15px", fontWeight: "600", marginBottom: "12px",
+              }}
             >
               {loading ? "Logging in..." : "LOGIN"}
-            </LoadingButton>
+            </button>
 
             {/* Forgot Password Link */}
             <div style={{ textAlign: "center", marginBottom: "16px" }}>

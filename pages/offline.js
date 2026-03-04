@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FaHeartbeat, FaPhoneAlt, FaPills, FaSync, FaExclamationTriangle } from 'react-icons/fa'
-import { MdWifiOff } from 'react-icons/md'
+import { FaWifiSlash, FaHeartbeat, FaPhoneAlt, FaPills, FaSync, FaExclamationTriangle } from 'react-icons/fa'
 import { offlineManager } from '@/lib/offlineDataManager'
 
 export default function OfflineFallback() {
@@ -23,7 +22,7 @@ export default function OfflineFallback() {
     }
 
     checkOfflineData()
-
+    
     const handleOnline = () => setIsOnline(true)
     const handleOffline = () => setIsOnline(false)
 
@@ -47,7 +46,7 @@ export default function OfflineFallback() {
           {/* Offline Icon */}
           <div className="mb-6">
             <div className="mx-auto w-20 h-20 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center">
-              <MdWifiOff className="text-3xl text-orange-600 dark:text-orange-400 animate-pulse" />
+              <FaWifiSlash className="text-3xl text-orange-600 dark:text-orange-400 animate-pulse" />
             </div>
           </div>
 
@@ -65,7 +64,7 @@ export default function OfflineFallback() {
               <FaHeartbeat className="text-blue-600 dark:text-blue-400" />
               <span>Available Offline Data</span>
             </h2>
-
+            
             <div className="grid grid-cols-3 gap-4 text-center">
               <div>
                 <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{vitalsCount}</div>
@@ -110,11 +109,11 @@ export default function OfflineFallback() {
               </button>
             ) : (
               <div className="w-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-6 py-3 rounded-lg font-medium flex items-center justify-center space-x-2">
-                <MdWifiOff />
+                <FaWifiSlash />
                 <span>Waiting for Connection</span>
               </div>
             )}
-
+            
             <button
               onClick={() => window.location.href = '/patient/dashboard'}
               className="w-full bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
